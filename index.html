@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Electromagnetic Spectrum – Science 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ===== ROOT VARIABLES ===== */
+:root{
+  --bg:#03001e;--blue:#0d1b4b;--purple:#6a0dad;--cyan:#00f5ff;
+  --neon:#b700ff;--pink:#ff00cc;--white:#e8f4ff;--green:#00ff88;
+  --yellow:#ffe600;--orange:#ff7700;--red:#ff2244;
+  --card-bg:rgba(10,20,60,0.85);--glow:0 0 18px var(--cyan);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Exo 2',sans-serif;background:var(--bg);color:var(--white);overflow:hidden;height:100vh;width:100vw;}
+
+/* ===== LOADING SCREEN ===== */
+#loader{position:fixed;inset:0;background:#03001e;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;}
+.loader-wave{display:flex;gap:8px;align-items:flex-end;}
+.loader-wave span{width:10px;border-radius:4px;animation:lwave 1s ease-in-out infinite;}
+.loader-wave span:nth-child(1){background:var(--cyan);animation-delay:0s;}
+.loader-wave span:nth-child(2){background:var(--purple);animation-delay:.1s;}
+.loader-wave span:nth-child(3){background:var(--pink);animation-delay:.2s;}
+.loader-wave span:nth-child(4){background:var(--neon);animation-delay:.3s;}
+.loader-wave span:nth-child(5){background:var(--cyan);animation-delay:.4s;}
+.loader-wave span:nth-child(6){background:var(--purple);animation-delay:.5s;}
+.loader-wave span:nth-child(7){background:var(--pink);animation-delay:.6s;}
+@keyframes lwave{0%,100%{height:10px}50%{height:50px}}
+#loader h2{font-family:'Orbitron',sans-serif;color:var(--cyan);letter-spacing:4px;font-size:1.1rem;text-shadow:var(--glow);}
+
+/* ===== CANVAS PARTICLES ===== */
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* ===== TOOLBAR ===== */
+#toolbar{position:fixed;top:12px;right:14px;z-index:500;display:flex;gap:8px;}
+.tbtn{background:rgba(0,245,255,.12);border:1px solid var(--cyan);color:var(--cyan);padding:6px 12px;border-radius:20px;cursor:pointer;font-size:.75rem;font-family:'Orbitron',sans-serif;transition:.3s;backdrop-filter:blur(6px);}
+.tbtn:hover{background:var(--cyan);color:#000;}
+
+/* ===== SLIDE WRAPPER ===== */
+#slides{position:relative;width:100%;height:100vh;z-index:10;}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .6s,transform .6s;transform:translateX(60px);}
+.slide.active{opacity:1;pointer-events:all;transform:translateX(0);}
+.slide.exit{opacity:0;transform:translateX(-60px);}
+
+/* ===== NAVIGATION ===== */
+#nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:500;display:flex;align-items:center;gap:14px;}
+.nav-btn{background:rgba(0,245,255,.12);border:2px solid var(--cyan);color:var(--cyan);width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:1.3rem;transition:.3s;backdrop-filter:blur(8px);}
+.nav-btn:hover{background:var(--cyan);color:#000;box-shadow:0 0 20px var(--cyan);}
+#progress{font-family:'Orbitron',sans-serif;font-size:.8rem;color:var(--cyan);min-width:60px;text-align:center;}
+#prog-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--neon));z-index:600;transition:width .5s;}
+
+/* ===== COMMON ELEMENTS ===== */
+.slide-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.4rem,4vw,2.8rem);text-align:center;margin-bottom:10px;text-shadow:0 0 20px var(--cyan);}
+.slide-subtitle{font-size:clamp(.9rem,2vw,1.2rem);color:rgba(200,230,255,.75);text-align:center;margin-bottom:18px;}
+.glow-cyan{color:var(--cyan);text-shadow:0 0 14px var(--cyan);}
+.glow-neon{color:var(--neon);text-shadow:0 0 14px var(--neon);}
+.glow-pink{color:var(--pink);text-shadow:0 0 14px var(--pink);}
+.card{background:var(--card-bg);border:1px solid rgba(0,245,255,.3);border-radius:14px;padding:16px 20px;backdrop-filter:blur(10px);}
+.badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.75rem;font-weight:700;font-family:'Orbitron',sans-serif;}
+
+/* ===== SLIDE 1 — TITLE ===== */
+#s1{background:radial-gradient(ellipse at 50% 40%,#0d1b6b 0%,#03001e 70%);}
+.wave-bg{position:absolute;inset:0;overflow:hidden;z-index:0;}
+.wave-bg svg{position:absolute;bottom:0;width:100%;}
+#s1 .content{position:relative;z-index:2;text-align:center;}
+.s1-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,5vw,4rem);font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--neon),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:titlePulse 3s ease-in-out infinite;line-height:1.15;}
+@keyframes titlePulse{0%,100%{filter:drop-shadow(0 0 8px var(--cyan))}50%{filter:drop-shadow(0 0 22px var(--neon))}}
+.s1-sub{font-size:clamp(1rem,2.5vw,1.6rem);color:var(--cyan);letter-spacing:4px;margin:8px 0 24px;font-family:'Orbitron',sans-serif;}
+.teacher-tag{background:rgba(0,245,255,.1);border:1px solid var(--cyan);padding:8px 24px;border-radius:30px;display:inline-block;font-size:clamp(.85rem,2vw,1.1rem);letter-spacing:2px;}
+.em-wave-anim{margin:18px auto;width:min(500px,90vw);height:80px;position:relative;overflow:hidden;}
+.em-wave-anim canvas{width:100%;height:100%;}
+
+/* ===== SLIDE 1.5 — REVIEW ===== */
+#s15{background:radial-gradient(ellipse at 30% 60%,#0a1840 0%,#03001e 80%);}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:900px;width:100%;}
+.review-card{background:rgba(10,20,80,.8);border:2px solid var(--purple);border-radius:14px;padding:18px;text-align:center;cursor:pointer;transition:.3s;position:relative;overflow:hidden;}
+.review-card:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 0 20px var(--cyan);}
+.review-card .icon{font-size:2rem;margin-bottom:8px;}
+.review-card h3{font-family:'Orbitron',sans-serif;font-size:.95rem;color:var(--cyan);margin-bottom:6px;}
+.review-card p{font-size:.8rem;color:rgba(200,220,255,.75);}
+.review-answer{display:none;margin-top:8px;padding:8px;background:rgba(0,245,255,.1);border-radius:8px;font-size:.8rem;color:var(--cyan);}
+.review-card.revealed .review-answer{display:block;}
+
+/* ===== SLIDE 2 — OBJECTIVES ===== */
+#s2{background:radial-gradient(ellipse at 70% 30%,#100040 0%,#03001e 75%);}
+.obj-list{max-width:860px;width:100%;display:flex;flex-direction:column;gap:14px;}
+.obj-item{display:flex;align-items:flex-start;gap:14px;background:rgba(106,13,173,.15);border:1px solid var(--purple);border-radius:12px;padding:14px 18px;animation:slideIn .6s ease forwards;opacity:0;}
+.obj-item:nth-child(1){animation-delay:.2s;}
+.obj-item:nth-child(2){animation-delay:.45s;}
+.obj-item:nth-child(3){animation-delay:.7s;}
+@keyframes slideIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+.obj-icon{font-size:2rem;flex-shrink:0;}
+.obj-text{font-size:clamp(.85rem,1.8vw,1rem);line-height:1.55;}
+.obj-num{font-family:'Orbitron',sans-serif;font-size:.7rem;color:var(--neon);margin-bottom:4px;}
+
+/* ===== SLIDE 3 — PRIOR KNOWLEDGE ===== */
+#s3{background:radial-gradient(ellipse at 40% 70%,#050a30 0%,#03001e 80%);}
+.sticky-board{position:relative;max-width:900px;width:100%;min-height:280px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
+.sticky{background:#ffe600;color:#1a1a00;padding:18px;border-radius:6px;width:200px;font-size:.9rem;font-weight:600;box-shadow:4px 4px 12px rgba(0,0,0,.5);transform:rotate(var(--r,0deg));cursor:pointer;transition:.3s;position:relative;animation:floatSticky 4s ease-in-out infinite;}
+.sticky:hover{transform:scale(1.06) rotate(0deg);z-index:10;}
+.sticky:nth-child(1){--r:-3deg;background:#ffe600;animation-delay:0s;}
+.sticky:nth-child(2){--r:2deg;background:#ff88cc;animation-delay:.8s;}
+.sticky:nth-child(3){--r:-1.5deg;background:#88ffcc;animation-delay:1.4s;}
+.sticky:nth-child(4){--r:3deg;background:#88cfff;animation-delay:.4s;}
+@keyframes floatSticky{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-8px) rotate(var(--r,0deg))}}
+.response-input{width:min(360px,90vw);margin-top:8px;background:rgba(0,245,255,.08);border:1px solid var(--cyan);color:var(--white);padding:10px 14px;border-radius:10px;font-size:.9rem;outline:none;}
+
+/* ===== SLIDE 4 — CONCEPT INTRO ===== */
+#s4{background:radial-gradient(ellipse at 60% 30%,#040820 0%,#03001e 80%);}
+.spectrum-bar{display:flex;width:min(860px,94vw);height:44px;border-radius:10px;overflow:hidden;margin:12px auto;box-shadow:0 0 20px rgba(0,245,255,.4);}
+.sb-seg{flex:1;display:flex;align-items:center;justify-content:center;font-size:clamp(.45rem,.9vw,.65rem);font-weight:700;cursor:pointer;transition:.3s;font-family:'Orbitron',sans-serif;}
+.sb-seg:hover{filter:brightness(1.4);}
+.concept-cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px;}
+.cc{background:rgba(0,20,60,.8);border:1px solid rgba(0,245,255,.25);border-radius:10px;padding:12px 16px;flex:1 1 180px;font-size:.85rem;line-height:1.5;}
+.cc strong{color:var(--cyan);}
+
+/* ===== SLIDE 5 — WAVE MYSTERY GAME ===== */
+#s5{background:radial-gradient(ellipse at 20% 80%,#0a0030 0%,#03001e 80%);}
+.game-header{display:flex;justify-content:space-between;align-items:center;width:min(860px,94vw);margin-bottom:14px;}
+.score-box{background:rgba(0,245,255,.1);border:2px solid var(--cyan);border-radius:12px;padding:8px 18px;font-family:'Orbitron',sans-serif;font-size:1rem;}
+.mystery-cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:860px;}
+.mystery-card{width:200px;min-height:120px;background:rgba(106,13,173,.3);border:2px solid var(--purple);border-radius:14px;cursor:pointer;perspective:600px;position:relative;transition:.3s;}
+.mystery-card:hover{box-shadow:0 0 20px var(--neon);}
+.mc-inner{width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;position:relative;}
+.mystery-card.flipped .mc-inner{transform:rotateY(180deg);}
+.mc-front,.mc-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;}
+.mc-front{background:rgba(106,13,173,.5);}
+.mc-back{background:rgba(0,30,80,.9);transform:rotateY(180deg);}
+.mc-front .icon{font-size:2.5rem;margin-bottom:8px;}
+.mc-clue{font-size:.85rem;color:var(--white);line-height:1.4;}
+.mc-answer{font-family:'Orbitron',sans-serif;font-size:1rem;color:var(--cyan);}
+.mc-pts{font-size:.75rem;color:var(--green);margin-top:6px;}
+
+/* ===== SLIDE 6 — DRAG & DROP ===== */
+#s6{background:radial-gradient(ellipse at 80% 20%,#020d3a 0%,#03001e 80%);}
+.dnd-area{max-width:900px;width:100%;}
+.dnd-zone{min-height:60px;border:2px dashed rgba(0,245,255,.4);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;background:rgba(0,20,60,.5);}
+.dnd-zone label{font-size:.75rem;color:rgba(200,220,255,.6);font-family:'Orbitron',sans-serif;width:100%;margin-bottom:4px;}
+.wave-chip{background:linear-gradient(135deg,#6a0dad,#0d1b4b);border:1px solid var(--cyan);border-radius:20px;padding:6px 14px;cursor:grab;font-size:.8rem;font-weight:600;user-select:none;transition:.3s;touch-action:none;}
+.wave-chip:hover{box-shadow:0 0 12px var(--cyan);}
+.wave-chip.correct{background:linear-gradient(135deg,#00ff88,#006633);border-color:var(--green);}
+.wave-chip.incorrect{background:linear-gradient(135deg,#ff2244,#660011);border-color:var(--red);}
+.dnd-feedback{font-family:'Orbitron',sans-serif;font-size:.9rem;text-align:center;margin-top:10px;min-height:28px;}
+#check-order{margin-top:10px;padding:10px 28px;background:linear-gradient(135deg,var(--cyan),var(--neon));border:none;border-radius:30px;color:#000;font-family:'Orbitron',sans-serif;font-weight:700;cursor:pointer;font-size:.9rem;transition:.3s;}
+#check-order:hover{transform:scale(1.05);box-shadow:0 0 20px var(--cyan);}
+
+/* ===== SLIDE 7 — DISCUSSION ===== */
+#s7{background:radial-gradient(ellipse at 50% 50%,#060240 0%,#03001e 80%);}
+.wave-diagram{width:min(800px,94vw);margin:10px auto;}
+.wd-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.wd-label{width:100px;font-family:'Orbitron',sans-serif;font-size:.7rem;text-align:right;flex-shrink:0;}
+.wd-wave{flex:1;height:60px;}
+.wd-info{width:120px;font-size:.75rem;flex-shrink:0;}
+.rel-cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:800px;margin-top:10px;}
+.rel-card{flex:1 1 200px;background:rgba(0,20,70,.8);border:1px solid rgba(0,245,255,.25);border-radius:12px;padding:14px;text-align:center;}
+
+/* ===== SLIDE 8 — SPECTRUM VISUAL ===== */
+#s8{background:#020820;}
+.spectrum-full{width:min(900px,96vw);margin:0 auto;}
+.sf-bar{display:flex;height:50px;border-radius:8px;overflow:hidden;margin:10px 0;box-shadow:0 0 30px rgba(0,245,255,.3);}
+.sf-seg{flex:1;display:flex;align-items:center;justify-content:center;font-size:clamp(.4rem,.8vw,.6rem);font-weight:700;font-family:'Orbitron',sans-serif;writing-mode:horizontal-tb;cursor:pointer;transition:.3s;position:relative;}
+.sf-seg:hover{filter:brightness(1.5);transform:scaleY(1.15);}
+.sf-labels{display:flex;margin-top:6px;}
+.sf-lbl{flex:1;text-align:center;font-size:clamp(.5rem,.9vw,.65rem);color:rgba(200,220,255,.7);}
+.indicator-row{display:flex;align-items:center;margin:6px 0;gap:8px;font-size:.75rem;}
+.ind-arrow{flex:1;height:14px;display:flex;align-items:center;position:relative;}
+.ind-arrow::before{content:'';position:absolute;inset:6px 0;background:linear-gradient(90deg,var(--c1,#0088ff),var(--c2,#ff0088));border-radius:2px;}
+.ind-lbl1,.ind-lbl2{white-space:nowrap;font-size:.7rem;font-family:'Orbitron',sans-serif;}
+.highlight-tag{background:rgba(255,255,0,.15);border:1px solid var(--yellow);border-radius:20px;padding:4px 14px;font-size:.8rem;text-align:center;color:var(--yellow);display:inline-block;margin-top:8px;}
+
+/* ===== SLIDE 9 — REAL LIFE ===== */
+#s9{background:radial-gradient(ellipse at 30% 40%,#030a30 0%,#03001e 80%);}
+.app-cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px;}
+.app-card{width:150px;background:rgba(0,20,60,.8);border:2px solid rgba(0,245,255,.25);border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:.3s;position:relative;overflow:hidden;}
+.app-card:hover{border-color:var(--cyan);box-shadow:0 0 18px var(--cyan);transform:translateY(-4px);}
+.app-card .emoji{font-size:2.5rem;margin-bottom:8px;}
+.app-card h4{font-size:.8rem;font-family:'Orbitron',sans-serif;color:var(--white);margin-bottom:8px;}
+.app-reveal{display:none;background:rgba(0,245,255,.1);border-radius:8px;padding:6px;font-size:.75rem;color:var(--cyan);}
+.app-card.revealed .app-reveal{display:block;}
+.timer-box{background:rgba(255,0,200,.1);border:2px solid var(--pink);border-radius:12px;padding:8px 20px;font-family:'Orbitron',sans-serif;font-size:1.2rem;color:var(--pink);margin-bottom:12px;}
+
+/* ===== SLIDE 10 — HOTS ===== */
+#s10{background:radial-gradient(ellipse at 70% 60%,#030830 0%,#03001e 80%);}
+.hots-cards{display:flex;flex-direction:column;gap:12px;max-width:860px;width:100%;}
+.hots-card{background:rgba(10,20,80,.8);border:1px solid var(--purple);border-radius:14px;padding:16px 20px;cursor:pointer;transition:.3s;}
+.hots-card:hover{border-color:var(--cyan);box-shadow:0 0 14px var(--purple);}
+.hots-q{font-size:clamp(.85rem,1.8vw,1rem);color:var(--white);display:flex;align-items:center;gap:10px;}
+.hots-q .icon{font-size:1.5rem;flex-shrink:0;}
+.hots-answer{display:none;margin-top:10px;padding:10px;background:rgba(0,245,255,.08);border-radius:10px;font-size:.85rem;color:var(--cyan);line-height:1.5;border-left:3px solid var(--cyan);}
+.hots-card.open .hots-answer{display:block;}
+.hots-card.open{border-color:var(--cyan);}
+
+/* ===== SLIDE 11 — QUIZ ===== */
+#s11{background:radial-gradient(ellipse at 40% 30%,#040a40 0%,#03001e 80%);}
+.quiz-container{max-width:860px;width:100%;position:relative;}
+.quiz-header{display:flex;justify-content:space-between;margin-bottom:14px;}
+.qscore,.qtimer{font-family:'Orbitron',sans-serif;font-size:1rem;background:rgba(0,245,255,.1);border:1px solid var(--cyan);padding:6px 16px;border-radius:20px;}
+.qtimer{color:var(--pink);border-color:var(--pink);background:rgba(255,0,200,.1);}
+.qcard{display:none;background:rgba(10,20,70,.9);border:2px solid var(--purple);border-radius:16px;padding:20px;}
+.qcard.active{display:block;}
+.q-text{font-size:clamp(.9rem,2vw,1.1rem);margin-bottom:14px;font-weight:600;}
+.q-opts{display:flex;flex-direction:column;gap:8px;}
+.q-opt{background:rgba(0,20,60,.7);border:2px solid rgba(106,13,173,.5);border-radius:10px;padding:10px 16px;cursor:pointer;transition:.3s;font-size:.9rem;}
+.q-opt:hover{border-color:var(--cyan);background:rgba(0,245,255,.08);}
+.q-opt.correct{border-color:var(--green);background:rgba(0,255,136,.1);color:var(--green);}
+.q-opt.wrong{border-color:var(--red);background:rgba(255,34,68,.1);color:var(--red);}
+.q-opt.disabled{pointer-events:none;}
+#q-next{margin-top:12px;padding:8px 24px;background:linear-gradient(135deg,var(--purple),var(--neon));border:none;border-radius:20px;color:#fff;font-family:'Orbitron',sans-serif;cursor:pointer;font-size:.85rem;display:none;}
+.quiz-result{display:none;text-align:center;padding:20px;}
+.quiz-result h2{font-family:'Orbitron',sans-serif;color:var(--cyan);font-size:1.8rem;margin-bottom:10px;}
+
+/* ===== SLIDE 12 — SUMMARY ===== */
+#s12{background:radial-gradient(ellipse at 50% 50%,#040d30 0%,#03001e 75%);}
+.sum-cards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:900px;}
+.sum-card{flex:1 1 180px;background:rgba(0,20,70,.8);border-radius:16px;padding:18px;text-align:center;border:2px solid transparent;animation:borderGlow 3s ease-in-out infinite;}
+.sum-card:nth-child(1){animation-delay:0s;border-color:var(--cyan);}
+.sum-card:nth-child(2){animation-delay:.5s;border-color:var(--purple);}
+.sum-card:nth-child(3){animation-delay:1s;border-color:var(--pink);}
+.sum-card:nth-child(4){animation-delay:1.5s;border-color:var(--yellow);}
+@keyframes borderGlow{0%,100%{box-shadow:0 0 8px currentColor}50%{box-shadow:0 0 24px currentColor}}
+.sum-icon{font-size:2.5rem;margin-bottom:10px;}
+.sum-text{font-size:.85rem;line-height:1.55;}
+
+/* ===== SLIDE 13 — END ===== */
+#s13{background:radial-gradient(ellipse at 50% 40%,#050040 0%,#03001e 80%);}
+.end-title{font-family:'Orbitron',sans-serif;font-size:clamp(2rem,6vw,4.5rem);font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--neon),var(--pink),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:rainbowShift 3s ease infinite;text-align:center;}
+@keyframes rainbowShift{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+.end-sub{font-size:clamp(1rem,2.5vw,1.6rem);color:var(--cyan);letter-spacing:3px;margin:10px 0 20px;text-align:center;}
+.quote-box{background:rgba(0,20,60,.7);border-left:4px solid var(--cyan);border-radius:0 12px 12px 0;padding:14px 20px;max-width:600px;margin:0 auto;font-style:italic;font-size:clamp(.85rem,1.8vw,1.1rem);line-height:1.7;}
+.quote-box cite{display:block;margin-top:8px;color:var(--cyan);font-style:normal;font-family:'Orbitron',sans-serif;font-size:.75rem;}
+
+/* ===== CONFETTI ===== */
+.confetti-piece{position:fixed;width:10px;height:10px;opacity:0;pointer-events:none;z-index:9999;animation:confettiFall 3s ease-out forwards;}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(-20px) rotate(0deg);}100%{opacity:0;transform:translateY(100vh) rotate(720deg);}}
+
+/* ===== DARK/LIGHT TOGGLE ===== */
+body.light-mode{--bg:#e8f4ff;--white:#0a0a2a;--card-bg:rgba(220,235,255,0.9);--blue:#c8d8ff;}
+body.light-mode #particles{opacity:.2;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .slide-title{font-size:1.3rem;}
+  .mystery-card{width:160px;}
+  .app-card{width:120px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div id="loader">
+  <div class="loader-wave">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <h2>LOADING ELECTROMAGNETIC SPECTRUM...</h2>
+</div>
+
+<!-- ===== BACKGROUND PARTICLES ===== -->
+<canvas id="particles"></canvas>
+
+<!-- ===== PROGRESS BAR ===== -->
+<div id="prog-bar"></div>
+
+<!-- ===== TOOLBAR ===== -->
+<div id="toolbar">
+  <button class="tbtn" onclick="toggleFullscreen()">⛶ Full</button>
+  <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀ Light</button>
+  <button class="tbtn" id="soundBtn" onclick="toggleSound()">🔇 Sound</button>
+</div>
+
+<!-- ===== SLIDES ===== -->
+<div id="slides">
+
+<!-- SLIDE 1 — TITLE -->
+<div class="slide active" id="s1">
+  <div class="wave-bg">
+    <canvas id="waveCanvas" style="position:absolute;inset:0;width:100%;height:100%;opacity:.35;"></canvas>
+  </div>
+  <div class="content" style="z-index:2;text-align:center;">
+    <div style="font-family:'Orbitron',sans-serif;font-size:clamp(.7rem,1.5vw,.9rem);letter-spacing:6px;color:var(--cyan);margin-bottom:10px;opacity:.8;">SCIENCE 10 · QUARTER 2</div>
+    <div class="s1-title">Electromagnetic<br>Spectrum</div>
+    <div class="s1-sub">Exploring Waves Beyond the Visible</div>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+      <span class="badge" style="background:rgba(0,245,255,.15);border:1px solid var(--cyan);color:var(--cyan);">📡 Radio</span>
+      <span class="badge" style="background:rgba(255,0,200,.15);border:1px solid var(--pink);color:var(--pink);">☢ Gamma</span>
+      <span class="badge" style="background:rgba(183,0,255,.15);border:1px solid var(--neon);color:var(--neon);">🔬 X-Rays</span>
+      <span class="badge" style="background:rgba(255,230,0,.15);border:1px solid var(--yellow);color:var(--yellow);">👁 Visible</span>
+    </div>
+    <div class="teacher-tag">
+      <span style="color:rgba(200,230,255,.6);font-size:.8rem;">Presented by </span>
+      <strong class="glow-cyan">Rosalyn S. Goldara</strong>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 1.5 — REVIEW QUESTIONS -->
+<div class="slide" id="s15">
+  <div class="slide-title glow-cyan">⚡ Quick Review</div>
+  <div class="slide-subtitle">Let's recall what we learned yesterday about waves!</div>
+  <div class="review-grid">
+    <div class="review-card" onclick="this.classList.toggle('revealed')">
+      <div class="icon">〰️</div>
+      <h3>What is a wave?</h3>
+      <p>Think about the ocean or a guitar string…</p>
+      <div class="review-answer">A wave is a disturbance that transfers energy from one place to another without transferring matter.</div>
+    </div>
+    <div class="review-card" onclick="this.classList.toggle('revealed')">
+      <div class="icon">📏</div>
+      <h3>What is wavelength?</h3>
+      <p>It's measured from peak to…</p>
+      <div class="review-answer">Wavelength (λ) is the distance from one peak (crest) to the next peak of a wave.</div>
+    </div>
+    <div class="review-card" onclick="this.classList.toggle('revealed')">
+      <div class="icon">🔁</div>
+      <h3>What is frequency?</h3>
+      <p>How many complete waves per…</p>
+      <div class="review-answer">Frequency (f) is the number of complete wave cycles per second, measured in Hertz (Hz).</div>
+    </div>
+    <div class="review-card" onclick="this.classList.toggle('revealed')">
+      <div class="icon">⚡</div>
+      <h3>What is amplitude?</h3>
+      <p>It shows the _______ of a wave.</p>
+      <div class="review-answer">Amplitude is the maximum displacement of a wave from its rest position — it represents the energy of the wave.</div>
+    </div>
+    <div class="review-card" onclick="this.classList.toggle('revealed')">
+      <div class="icon">🔗</div>
+      <h3>λ & f Relationship?</h3>
+      <p>As wavelength increases, frequency…</p>
+      <div class="review-answer">As wavelength increases, frequency decreases (inverse relationship). Speed = wavelength × frequency.</div>
+    </div>
+    <div class="review-card" onclick="this.classList.toggle('revealed')">
+      <div class="icon">🌊</div>
+      <h3>Transverse vs Longitudinal?</h3>
+      <p>Name one example of each!</p>
+      <div class="review-answer">Transverse: light waves (vibrate perpendicular). Longitudinal: sound waves (vibrate parallel to direction of travel).</div>
+    </div>
+  </div>
+  <p style="margin-top:14px;font-size:.8rem;color:rgba(200,220,255,.6);">👆 Click each card to reveal the answer!</p>
+</div>
+
+<!-- SLIDE 2 — OBJECTIVES -->
+<div class="slide" id="s2">
+  <div class="slide-title glow-neon">🎯 Learning Objectives</div>
+  <div class="slide-subtitle">By the end of this lesson, you will be able to…</div>
+  <div class="obj-list">
+    <div class="obj-item">
+      <div class="obj-icon">📡</div>
+      <div>
+        <div class="obj-num">OBJECTIVE 01</div>
+        <div class="obj-text"><strong class="glow-cyan">Identify</strong> the different forms of electromagnetic waves and <strong class="glow-cyan">arrange</strong> them according to their relative wavelengths.</div>
+      </div>
+    </div>
+    <div class="obj-item">
+      <div class="obj-icon">⚖️</div>
+      <div>
+        <div class="obj-num">OBJECTIVE 02</div>
+        <div class="obj-text"><strong class="glow-neon">Compare</strong> the wavelengths of radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, and gamma rays.</div>
+      </div>
+    </div>
+    <div class="obj-item">
+      <div class="obj-icon">🤝</div>
+      <div>
+        <div class="obj-num">OBJECTIVE 03</div>
+        <div class="obj-text"><strong class="glow-pink">Demonstrate</strong> collaboration and critical thinking through interactive ICT-based activities.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3 — PRIOR KNOWLEDGE -->
+<div class="slide" id="s3">
+  <div class="slide-title glow-cyan">💭 What Do You Know?</div>
+  <div class="slide-subtitle">Share your thoughts — discuss with a partner!</div>
+  <div class="sticky-board">
+    <div class="sticky">
+      <strong>🌊 What types of waves do you already know?</strong>
+      <br><br><em>Think about sound, light, ocean…</em>
+    </div>
+    <div class="sticky">
+      <strong>💡 Do you think light is a wave?</strong>
+      <br><br><em>Why or why not? Discuss!</em>
+    </div>
+    <div class="sticky" style="background:#88ffcc;color:#003322;">
+      <strong>📻 Can you name a device that uses invisible waves?</strong>
+      <br><br><em>Hint: You use it daily!</em>
+    </div>
+    <div class="sticky" style="background:#88cfff;color:#001133;">
+      <strong>☀️ Where does the Sun's energy come from?</strong>
+      <br><br><em>How does it reach Earth?</em>
+    </div>
+  </div>
+  <div style="margin-top:16px;text-align:center;">
+    <input class="response-input" type="text" placeholder="✏️ Type your idea here... (editable response card)"/>
+  </div>
+</div>
+
+<!-- SLIDE 4 — CONCEPT INTRO -->
+<div class="slide" id="s4">
+  <div class="slide-title glow-cyan">🔭 Electromagnetic Waves</div>
+  <div class="slide-subtitle">The Big Picture</div>
+  <div class="concept-cards">
+    <div class="cc"><strong>⚡ Energy Transfer</strong><br>EM waves carry energy through space — no medium needed! They travel at the speed of light (3×10⁸ m/s).</div>
+    <div class="cc"><strong>📊 Spectrum Order</strong><br>Arranged by wavelength, frequency, and energy — from longest to shortest wavelength.</div>
+    <div class="cc"><strong>🌈 No Exact Borders</strong><br>EM waves do not have exact dividing regions. They blend smoothly into each other.</div>
+    <div class="cc"><strong>🔄 Transverse Waves</strong><br>EM waves are transverse — they vibrate perpendicular to their direction of travel.</div>
+  </div>
+  <div class="spectrum-bar" id="specBar">
+    <div class="sb-seg" style="background:#8B0000;" title="Radio">📡 Radio</div>
+    <div class="sb-seg" style="background:#FF4500;" title="Microwave">📶 Micro</div>
+    <div class="sb-seg" style="background:#FF8C00;" title="Infrared">🌡 IR</div>
+    <div class="sb-seg" style="background:linear-gradient(90deg,#FF0000,#FF7700,#FFFF00,#00FF00,#0000FF,#8B00FF);" title="Visible">🌈 Visible</div>
+    <div class="sb-seg" style="background:#8B00FF;" title="Ultraviolet">☀ UV</div>
+    <div class="sb-seg" style="background:#4B0082;" title="X-ray">🔬 X-Ray</div>
+    <div class="sb-seg" style="background:#1a0030;" title="Gamma">☢ Gamma</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;width:min(860px,94vw);font-size:.7rem;color:rgba(200,220,255,.6);font-family:'Orbitron',sans-serif;margin-top:4px;">
+    <span>← Longer λ · Lower f · Lower E</span>
+    <span>Shorter λ · Higher f · Higher E →</span>
+  </div>
+</div>
+
+<!-- SLIDE 5 — WAVE MYSTERY GAME -->
+<div class="slide" id="s5">
+  <div class="slide-title glow-neon">🎮 Wave Mystery Game</div>
+  <div class="slide-subtitle">Flip the cards — guess the wave type! Work with a partner!</div>
+  <div class="game-header">
+    <div class="score-box">⭐ Score: <span id="gameScore">0</span></div>
+    <div style="font-size:.8rem;color:rgba(200,220,255,.6);">👥 Pair Activity — Discuss before flipping!</div>
+  </div>
+  <div class="mystery-cards" id="mysteryCards">
+    <!-- Cards injected by JS -->
+  </div>
+</div>
+
+<!-- SLIDE 6 — DRAG & DROP ORDERING -->
+<div class="slide" id="s6">
+  <div class="slide-title glow-pink">🔀 Order the Spectrum!</div>
+  <div class="slide-subtitle">Drag the wave names into the correct order (longest → shortest wavelength)</div>
+  <div class="dnd-area">
+    <div class="dnd-zone" id="dnd-source">
+      <label>🃏 Available Wave Types (drag them to the order box below)</label>
+    </div>
+    <div class="dnd-zone" id="dnd-target" style="min-height:70px;border-color:rgba(183,0,255,.5);">
+      <label>📊 Drop here: Longest → Shortest Wavelength</label>
+    </div>
+    <div style="text-align:center;">
+      <button id="check-order" onclick="checkOrder()">✅ Check My Order</button>
+      <button id="check-order" style="margin-left:10px;background:linear-gradient(135deg,var(--purple),var(--blue));" onclick="resetDnd()">🔄 Reset</button>
+    </div>
+    <div class="dnd-feedback" id="dnd-feedback"></div>
+  </div>
+</div>
+
+<!-- SLIDE 7 — DISCUSSION -->
+<div class="slide" id="s7">
+  <div class="slide-title glow-cyan">📐 Wavelength, Frequency & Energy</div>
+  <div class="slide-subtitle">Understanding the relationships between wave properties</div>
+  <div class="wave-diagram">
+    <div class="wd-row">
+      <div class="wd-label" style="color:#8B0000;">Radio</div>
+      <canvas class="wd-wave" id="wdRadio"></canvas>
+      <div class="wd-info" style="color:var(--cyan);">🔴 Long λ<br>⬇ Low f<br>⬇ Low E</div>
+    </div>
+    <div class="wd-row">
+      <div class="wd-label" style="color:#00ff88;">Visible</div>
+      <canvas class="wd-wave" id="wdVisible"></canvas>
+      <div class="wd-info" style="color:var(--green);">🟢 Medium λ<br>➡ Medium f<br>➡ Medium E</div>
+    </div>
+    <div class="wd-row">
+      <div class="wd-label" style="color:var(--pink);">Gamma</div>
+      <canvas class="wd-wave" id="wdGamma"></canvas>
+      <div class="wd-info" style="color:var(--pink);">🔴 Short λ<br>⬆ High f<br>⬆ High E</div>
+    </div>
+  </div>
+  <div class="rel-cards">
+    <div class="rel-card">
+      <div style="font-size:1.5rem;">📏↔⏱</div>
+      <strong class="glow-cyan">λ & f are INVERSELY related</strong>
+      <p style="font-size:.8rem;margin-top:6px;">As wavelength ↑ increases, frequency ↓ decreases</p>
+    </div>
+    <div class="rel-card">
+      <div style="font-size:1.5rem;">⚡↔⏱</div>
+      <strong class="glow-neon">f & E are DIRECTLY related</strong>
+      <p style="font-size:.8rem;margin-top:6px;">Higher frequency = higher energy (E = hf)</p>
+    </div>
+    <div class="rel-card">
+      <div style="font-size:1.5rem;">🚀</div>
+      <strong class="glow-pink">All EM Waves Same Speed</strong>
+      <p style="font-size:.8rem;margin-top:6px;">c = 3 × 10⁸ m/s in vacuum</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8 — SPECTRUM VISUAL -->
+<div class="slide" id="s8">
+  <div class="slide-title glow-cyan">🌈 The Electromagnetic Spectrum</div>
+  <div class="spectrum-full">
+    <div class="sf-bar">
+      <div class="sf-seg" style="background:linear-gradient(135deg,#300,#600);" title="Radio Waves — longest wavelength">📡<br>Radio</div>
+      <div class="sf-seg" style="background:linear-gradient(135deg,#630,#a50);" title="Microwaves">📶<br>Micro</div>
+      <div class="sf-seg" style="background:linear-gradient(135deg,#850,#f70);" title="Infrared">🌡<br>IR</div>
+      <div class="sf-seg" style="background:linear-gradient(90deg,#f00,#f70,#ff0,#0f0,#00f,#90f);" title="Visible Light — ROYGBIV">👁<br>Visible</div>
+      <div class="sf-seg" style="background:linear-gradient(135deg,#60c,#90f);" title="Ultraviolet">☀<br>UV</div>
+      <div class="sf-seg" style="background:linear-gradient(135deg,#309,#60c);" title="X-rays">🔬<br>X-Ray</div>
+      <div class="sf-seg" style="background:linear-gradient(135deg,#102,#309);" title="Gamma Rays — shortest wavelength">☢<br>Gamma</div>
+    </div>
+    <div class="sf-labels">
+      <div class="sf-lbl">~km</div><div class="sf-lbl">~mm</div><div class="sf-lbl">~μm</div>
+      <div class="sf-lbl">~400–700nm</div><div class="sf-lbl">~nm</div><div class="sf-lbl">~0.1nm</div><div class="sf-lbl">~pm</div>
+    </div>
+    <div class="indicator-row">
+      <span class="ind-lbl1">LOW f</span>
+      <div class="ind-arrow" style="--c1:#300;--c2:#309;"></div>
+      <span class="ind-lbl2">HIGH f</span>
+    </div>
+    <div class="indicator-row">
+      <span class="ind-lbl1">LOW E</span>
+      <div class="ind-arrow" style="--c1:#003366;--c2:#ff2244;"></div>
+      <span class="ind-lbl2">HIGH E</span>
+    </div>
+    <div class="indicator-row">
+      <span class="ind-lbl1">LONG λ</span>
+      <div class="ind-arrow" style="--c1:#0f0;--c2:#f00;transform:scaleX(-1);"></div>
+      <span class="ind-lbl2">SHORT λ</span>
+    </div>
+    <div style="text-align:center;margin-top:8px;">
+      <span class="highlight-tag">⭐ Visible light (400–700 nm) is what the human eye can detect — a tiny slice of the full spectrum!</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9 — REAL LIFE APPLICATION -->
+<div class="slide" id="s9">
+  <div class="slide-title glow-neon">🌍 EM Waves in Real Life</div>
+  <div class="timer-box" id="appTimer">⏱ Challenge Timer: <span id="timerCount">30</span>s</div>
+  <div class="slide-subtitle">Click each card to discover which EM wave is used!</div>
+  <div class="app-cards">
+    <div class="app-card" onclick="this.classList.toggle('revealed')">
+      <div class="emoji">📶</div><h4>Wi-Fi Router</h4>
+      <div class="app-reveal">📡 <strong>Radio Waves</strong><br>Transmits data wirelessly using 2.4–5 GHz radio frequencies.</div>
+    </div>
+    <div class="app-card" onclick="this.classList.toggle('revealed')">
+      <div class="emoji">🍕</div><h4>Microwave Oven</h4>
+      <div class="app-reveal">📶 <strong>Microwaves</strong><br>2.45 GHz waves make water molecules vibrate, heating food.</div>
+    </div>
+    <div class="app-card" onclick="this.classList.toggle('revealed')">
+      <div class="emoji">🦴</div><h4>X-ray Machine</h4>
+      <div class="app-reveal">🔬 <strong>X-Rays</strong><br>High-energy waves pass through soft tissue but are absorbed by dense bone.</div>
+    </div>
+    <div class="app-card" onclick="this.classList.toggle('revealed')">
+      <div class="emoji">📺</div><h4>TV Remote</h4>
+      <div class="app-reveal">🌡 <strong>Infrared Waves</strong><br>IR pulses carry coded signals from remote to television receiver.</div>
+    </div>
+    <div class="app-card" onclick="this.classList.toggle('revealed')">
+      <div class="emoji">📻</div><h4>Radio Station</h4>
+      <div class="app-reveal">📡 <strong>Radio Waves</strong><br>AM/FM broadcasts use long-wavelength radio waves to carry audio signals.</div>
+    </div>
+    <div class="app-card" onclick="this.classList.toggle('revealed')">
+      <div class="emoji">⚕️</div><h4>Cancer Treatment</h4>
+      <div class="app-reveal">☢ <strong>Gamma Rays</strong><br>High-energy gamma radiation targets and destroys cancer cells (radiotherapy).</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10 — HOTS -->
+<div class="slide" id="s10">
+  <div class="slide-title glow-pink">🧠 Think Deeper!</div>
+  <div class="slide-subtitle">Higher-Order Thinking Questions — Click to reveal sample answers</div>
+  <div class="hots-cards">
+    <div class="hots-card" onclick="this.classList.toggle('open')">
+      <div class="hots-q"><span class="icon">☢</span>Why are gamma rays <strong>dangerous</strong> to living organisms?</div>
+      <div class="hots-answer">Gamma rays have the highest energy and shortest wavelength in the EM spectrum. They can penetrate deep into body tissue, ionize atoms, break DNA strands, and cause mutations leading to cancer or cell death. That's why exposure must be carefully controlled in medical settings.</div>
+    </div>
+    <div class="hots-card" onclick="this.classList.toggle('open')">
+      <div class="hots-q"><span class="icon">📡</span>Why are radio waves <strong>safer</strong> than X-rays for everyday use?</div>
+      <div class="hots-answer">Radio waves have the longest wavelength and lowest energy in the EM spectrum. They lack the energy to ionize atoms or damage DNA. X-rays, having much higher energy and frequency, can penetrate tissue and cause ionization — making them harmful with repeated exposure. Lower energy = lower risk.</div>
+    </div>
+    <div class="hots-card" onclick="this.classList.toggle('open')">
+      <div class="hots-q"><span class="icon">⚡</span>How does <strong>wavelength</strong> affect the <strong>energy</strong> of EM waves?</div>
+      <div class="hots-answer">Wavelength and energy are inversely related. Shorter wavelengths = higher frequencies = higher energy (E = hf, where h is Planck's constant). So gamma rays with the shortest wavelength carry the most energy, while radio waves with the longest wavelength carry the least. This is why wavelength determines how EM waves interact with matter.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11 — QUIZ -->
+<div class="slide" id="s11">
+  <div class="slide-title glow-neon">🏆 Science Quiz Time!</div>
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <div class="qscore">⭐ Score: <span id="qScore">0</span>/<span id="qTotal">4</span></div>
+      <div class="qtimer">⏱ <span id="qTimer">15</span>s</div>
+    </div>
+    <div id="quizCards"></div>
+    <div class="quiz-result" id="quizResult">
+      <h2 id="quizResultTitle">Quiz Complete! 🎉</h2>
+      <p id="quizResultMsg"></p>
+      <button onclick="restartQuiz()" style="margin-top:14px;padding:10px 28px;background:linear-gradient(135deg,var(--cyan),var(--neon));border:none;border-radius:30px;color:#000;font-family:'Orbitron',sans-serif;cursor:pointer;font-size:.9rem;">🔄 Try Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 12 — SUMMARY -->
+<div class="slide" id="s12">
+  <div class="slide-title glow-cyan">📝 Key Takeaways</div>
+  <div class="slide-subtitle">What we learned today — let it glow!</div>
+  <div class="sum-cards">
+    <div class="sum-card" style="border-color:var(--cyan);">
+      <div class="sum-icon">🌊</div>
+      <div class="sum-text">EM waves differ in <strong class="glow-cyan">wavelength, frequency, and energy</strong> — but all travel at the speed of light.</div>
+    </div>
+    <div class="sum-card" style="border-color:var(--purple);">
+      <div class="sum-icon">📡</div>
+      <div class="sum-text"><strong class="glow-neon">Radio waves</strong> have the <em>longest wavelength</em> and lowest frequency in the spectrum.</div>
+    </div>
+    <div class="sum-card" style="border-color:var(--pink);">
+      <div class="sum-icon">☢</div>
+      <div class="sum-text"><strong class="glow-pink">Gamma rays</strong> have the <em>shortest wavelength</em>, highest frequency, and highest energy.</div>
+    </div>
+    <div class="sum-card" style="border-color:var(--yellow);">
+      <div class="sum-icon">🌈</div>
+      <div class="sum-text"><strong style="color:var(--yellow);">Visible light</strong> is in the middle of the spectrum — the only part humans can see (400–700 nm).</div>
+    </div>
+  </div>
+  <div style="margin-top:16px;background:rgba(0,245,255,.08);border:1px solid var(--cyan);border-radius:12px;padding:12px 20px;max-width:700px;text-align:center;font-size:.9rem;">
+    <strong class="glow-cyan">Radio → Microwave → Infrared → Visible → UV → X-ray → Gamma</strong>
+    <br><span style="font-size:.75rem;color:rgba(200,220,255,.6);">(Longest λ → Shortest λ) / (Lowest E → Highest E)</span>
+  </div>
+</div>
+
+<!-- SLIDE 13 — END -->
+<div class="slide" id="s13">
+  <div class="content" style="text-align:center;position:relative;z-index:2;">
+    <div class="end-title">Thank You!</div>
+    <div class="end-sub">⚡ Science is Everywhere! ⚡</div>
+    <div class="quote-box">
+      "The important thing is to never stop questioning."
+      <cite>— Albert Einstein</cite>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+      <span class="badge" style="background:rgba(0,245,255,.15);border:1px solid var(--cyan);color:var(--cyan);padding:8px 16px;">📡 Radio</span>
+      <span class="badge" style="background:rgba(255,135,0,.15);border:1px solid orange;color:orange;padding:8px 16px;">🌡 Infrared</span>
+      <span class="badge" style="background:rgba(0,255,136,.15);border:1px solid var(--green);color:var(--green);padding:8px 16px;">🌈 Visible</span>
+      <span class="badge" style="background:rgba(138,0,255,.15);border:1px solid var(--neon);color:var(--neon);padding:8px 16px;">☀ UV</span>
+      <span class="badge" style="background:rgba(255,0,68,.15);border:1px solid var(--red);color:var(--red);padding:8px 16px;">☢ Gamma</span>
+    </div>
+    <div style="margin-top:18px;font-size:.8rem;color:rgba(200,220,255,.5);font-family:'Orbitron',sans-serif;">
+      Rosalyn S. Goldara · Science 10 · Quarter 2
+    </div>
+  </div>
+</div>
+
+</div><!-- /slides -->
+
+<!-- ===== NAVIGATION ===== -->
+<div id="nav">
+  <button class="nav-btn" onclick="prevSlide()">◀</button>
+  <div id="progress">1 / 13</div>
+  <button class="nav-btn" onclick="nextSlide()">▶</button>
+</div>
+
+<script>
+// ===== SLIDE DATA =====
+const SLIDES = ['s1','s15','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13'];
+const TOTAL = SLIDES.length;
+let current = 0;
+let soundOn = false;
+
+// ===== NAVIGATION =====
+function goTo(n) {
+  const prev = document.getElementById(SLIDES[current]);
+  prev.classList.remove('active');
+  prev.classList.add('exit');
+  setTimeout(() => prev.classList.remove('exit'), 650);
+  current = Math.max(0, Math.min(n, TOTAL - 1));
+  const next = document.getElementById(SLIDES[current]);
+  next.classList.add('active');
+  document.getElementById('progress').textContent = `${current + 1} / ${TOTAL}`;
+  document.getElementById('prog-bar').style.width = `${((current + 1) / TOTAL) * 100}%`;
+  onSlideEnter(current);
+}
+function nextSlide() { if (current < TOTAL - 1) goTo(current + 1); }
+function prevSlide() { if (current > 0) goTo(current - 1); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+});
+
+// ===== SLIDE ENTER HOOKS =====
+function onSlideEnter(idx) {
+  const id = SLIDES[idx];
+  if (id === 's2') resetObjAnim();
+  if (id === 's7') drawWaveDiagrams();
+  if (id === 's9') startAppTimer();
+  if (id === 's11') initQuiz();
+  if (id === 's13') { launchConfetti(); drawEndWaves(); }
+}
+
+// ===== TOOLBAR =====
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen();
+}
+function toggleTheme() {
+  document.body.classList.toggle('light-mode');
+  document.getElementById('themeBtn').textContent = document.body.classList.contains('light-mode') ? '🌙 Dark' : '☀ Light';
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('soundBtn').textContent = soundOn ? '🔊 Sound' : '🔇 Sound';
+}
+
+// ===== LOADING SCREEN =====
+window.addEventListener('load', () => {
+  initParticles();
+  initTitleWave();
+  initMysteryCards();
+  initDnD();
+  initQuiz();
+  setTimeout(() => {
+    document.getElementById('loader').style.opacity = 0;
+    setTimeout(() => document.getElementById('loader').style.display = 'none', 600);
+  }, 2200);
+});
+
+// ===== PARTICLE BACKGROUND =====
+function initParticles() {
+  const c = document.getElementById('particles');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  window.addEventListener('resize', () => { c.width = window.innerWidth; c.height = window.innerHeight; });
+  const pts = Array.from({length:80}, () => ({
+    x: Math.random() * c.width, y: Math.random() * c.height,
+    vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4,
+    r: Math.random() * 2 + 1,
+    col: ['#00f5ff','#b700ff','#ff00cc','#0055ff'][Math.floor(Math.random()*4)]
+  }));
+  function loop() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = c.width; if (p.x > c.width) p.x = 0;
+      if (p.y < 0) p.y = c.height; if (p.y > c.height) p.y = 0;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = p.col; ctx.shadowBlur = 8; ctx.shadowColor = p.col; ctx.fill();
+    });
+    pts.forEach((p, i) => pts.slice(i+1).forEach(q => {
+      const d = Math.hypot(p.x-q.x, p.y-q.y);
+      if (d < 120) {
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(0,245,255,${.15*(1-d/120)})`; ctx.lineWidth = .5; ctx.stroke();
+      }
+    }));
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+// ===== TITLE WAVE ANIMATION =====
+function initTitleWave() {
+  const c = document.getElementById('waveCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let t = 0;
+  const colors = ['#00f5ff','#b700ff','#ff00cc','#0088ff','#00ff88','#ffe600'];
+  function drawWave() {
+    c.width = c.offsetWidth; c.height = c.offsetHeight;
+    ctx.clearRect(0, 0, c.width, c.height);
+    colors.forEach((col, i) => {
+      const freq = 0.015 + i * 0.008;
+      const amp = 20 + i * 8;
+      const yOff = c.height/2 + (i-2.5) * 30;
+      ctx.beginPath();
+      for (let x = 0; x <= c.width; x++) {
+        const y = yOff + amp * Math.sin(freq * x + t + i * 0.7);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        if (i === 0) ctx.moveTo(x, y); else if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.shadowBlur = 12; ctx.shadowColor = col;
+      ctx.stroke();
+    });
+    t += 0.04;
+    requestAnimationFrame(drawWave);
+  }
+  drawWave();
+}
+
+// ===== OBJECTIVE ANIMATION RESET =====
+function resetObjAnim() {
+  document.querySelectorAll('.obj-item').forEach(el => {
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = '';
+  });
+}
+
+// ===== MYSTERY GAME CARDS =====
+const mysteries = [
+  {icon:'📡',clue:'Used in communication towers and cell phones',answer:'Radio Waves',pts:10},
+  {icon:'🍲',clue:'Used in microwave ovens to heat food',answer:'Microwaves',pts:10},
+  {icon:'🌈',clue:'Allows us to see colors and visible objects',answer:'Visible Light',pts:10},
+  {icon:'🌡',clue:'Emitted as heat by warm objects; used in TV remotes',answer:'Infrared',pts:10},
+  {icon:'🔬',clue:'Passes through soft tissue; used to image bones',answer:'X-Rays',pts:10},
+  {icon:'☀',clue:'Causes sunburn; emitted by the Sun in high amounts',answer:'Ultraviolet',pts:10},
+  {icon:'☢',clue:'Highest energy; used in cancer radiotherapy',answer:'Gamma Rays',pts:10},
+];
+let gameScore = 0; let flippedCards = new Set();
+function initMysteryCards() {
+  const container = document.getElementById('mysteryCards');
+  if (!container) return;
+  container.innerHTML = '';
+  mysteries.forEach((m, i) => {
+    const div = document.createElement('div');
+    div.className = 'mystery-card';
+    div.innerHTML = `<div class="mc-inner">
+      <div class="mc-front"><div class="icon">${m.icon}</div><div class="mc-clue">${m.clue}</div></div>
+      <div class="mc-back"><div class="mc-answer">${m.answer}</div><div class="mc-pts">+${m.pts} pts</div></div>
+    </div>`;
+    div.addEventListener('click', () => {
+      if (!flippedCards.has(i)) {
+        flippedCards.add(i);
+        div.classList.add('flipped');
+        gameScore += m.pts;
+        document.getElementById('gameScore').textContent = gameScore;
+      } else {
+        div.classList.remove('flipped');
+        flippedCards.delete(i);
+        gameScore -= m.pts;
+        document.getElementById('gameScore').textContent = gameScore;
+      }
+    });
+    container.appendChild(div);
+  });
+}
+
+// ===== DRAG & DROP =====
+const correctOrder = ['Radio Waves','Microwaves','Infrared','Visible Light','Ultraviolet','X-Rays','Gamma Rays'];
+const chipColors = {
+  'Radio Waves':'#8B0000','Microwaves':'#FF4500','Infrared':'#FF8C00',
+  'Visible Light':'linear-gradient(90deg,#f00,#0f0,#00f)','Ultraviolet':'#8B00FF',
+  'X-Rays':'#4B0082','Gamma Rays':'#1a0030'
+};
+function initDnD() {
+  const src = document.getElementById('dnd-source');
+  if (!src) return;
+  src.innerHTML = '<label>🃏 Available Wave Types (drag them to the order box below)</label>';
+  const shuffled = [...correctOrder].sort(() => Math.random() - .5);
+  shuffled.forEach(name => {
+    const chip = createChip(name);
+    src.appendChild(chip);
+  });
+  setupDropZone(document.getElementById('dnd-target'));
+  setupDropZone(src);
+}
+function createChip(name) {
+  const chip = document.createElement('div');
+  chip.className = 'wave-chip';
+  chip.textContent = name;
+  chip.draggable = true;
+  chip.style.background = chipColors[name] || '#333';
+  chip.addEventListener('dragstart', e => { e.dataTransfer.setData('text', name); chip.style.opacity = '.5'; });
+  chip.addEventListener('dragend', () => { chip.style.opacity = '1'; });
+  chip.addEventListener('touchstart', touchStart, {passive:true});
+  chip.addEventListener('touchmove', touchMove, {passive:false});
+  chip.addEventListener('touchend', touchEnd);
+  return chip;
+}
+let dragChip = null, touchOffX = 0, touchOffY = 0;
+function touchStart(e) {
+  dragChip = e.currentTarget;
+  const t = e.touches[0];
+  touchOffX = t.clientX - dragChip.getBoundingClientRect().left;
+  touchOffY = t.clientY - dragChip.getBoundingClientRect().top;
+  dragChip.style.position = 'fixed';
+  dragChip.style.zIndex = 9999;
+}
+function touchMove(e) {
+  e.preventDefault();
+  if (!dragChip) return;
+  const t = e.touches[0];
+  dragChip.style.left = (t.clientX - touchOffX) + 'px';
+  dragChip.style.top = (t.clientY - touchOffY) + 'px';
+}
+function touchEnd(e) {
+  if (!dragChip) return;
+  dragChip.style.position = '';
+  dragChip.style.zIndex = '';
+  dragChip.style.left = '';
+  dragChip.style.top = '';
+  const t = e.changedTouches[0];
+  const target = document.elementFromPoint(t.clientX, t.clientY)?.closest('.dnd-zone');
+  if (target && target !== dragChip.parentElement) {
+    target.appendChild(dragChip);
+  }
+  dragChip = null;
+}
+function setupDropZone(zone) {
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.borderColor = 'var(--cyan)'; });
+  zone.addEventListener('dragleave', () => { zone.style.borderColor = ''; });
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.style.borderColor = '';
+    const name = e.dataTransfer.getData('text');
+    const allChips = document.querySelectorAll('.wave-chip');
+    allChips.forEach(c => { if (c.textContent === name) zone.appendChild(c); });
+  });
+}
+function checkOrder() {
+  const target = document.getElementById('dnd-target');
+  const chips = [...target.querySelectorAll('.wave-chip')];
+  const placed = chips.map(c => c.textContent);
+  const fb = document.getElementById('dnd-feedback');
+  if (placed.length !== correctOrder.length) {
+    fb.innerHTML = '<span style="color:var(--yellow);">⚠️ Drag ALL 7 wave types into the order box first!</span>'; return;
+  }
+  let allCorrect = true;
+  chips.forEach((chip, i) => {
+    if (chip.textContent === correctOrder[i]) { chip.classList.add('correct'); chip.classList.remove('incorrect'); }
+    else { chip.classList.add('incorrect'); chip.classList.remove('correct'); allCorrect = false; }
+  });
+  if (allCorrect) {
+    fb.innerHTML = '<span style="color:var(--green);">🎉 PERFECT! Amazing work!</span>';
+    launchConfetti();
+  } else {
+    fb.innerHTML = '<span style="color:var(--red);">❌ Not quite! Check the highlighted chips and try again.</span>';
+  }
+}
+function resetDnd() {
+  document.getElementById('dnd-feedback').innerHTML = '';
+  initDnD();
+}
+
+// ===== WAVE DIAGRAMS (Slide 7) =====
+function drawWaveDiagrams() {
+  [['wdRadio',1,50],['wdVisible',4,25],['wdGamma',12,12]].forEach(([id,freq,amp]) => {
+    const c = document.getElementById(id);
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    c.width = c.offsetWidth || 400; c.height = c.offsetHeight || 60;
+    ctx.clearRect(0, 0, c.width, c.height);
+    const cols = ['#00f5ff','#00ff88','#ff00cc'];
+    const colIdx = id === 'wdRadio' ? 0 : id === 'wdVisible' ? 1 : 2;
+    ctx.beginPath();
+    for (let x = 0; x <= c.width; x++) {
+      const y = c.height/2 + amp * Math.sin(freq * x * Math.PI / c.width * 8);
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = cols[colIdx]; ctx.lineWidth = 2.5;
+    ctx.shadowBlur = 12; ctx.shadowColor = cols[colIdx];
+    ctx.stroke();
+  });
+}
+
+// ===== APPLICATION TIMER =====
+let appTimerInterval;
+function startAppTimer() {
+  clearInterval(appTimerInterval);
+  let count = 30;
+  document.getElementById('timerCount').textContent = count;
+  appTimerInterval = setInterval(() => {
+    count--;
+    document.getElementById('timerCount').textContent = count;
+    if (count <= 0) { clearInterval(appTimerInterval); document.getElementById('timerCount').textContent = '⏰ Time!'; }
+  }, 1000);
+}
+
+// ===== QUIZ =====
+const quizData = [
+  {q:'Which EM wave has the <strong>longest wavelength</strong>?', opts:['Gamma Rays','X-Rays','Radio Waves','Ultraviolet'], ans:2, explain:'Radio waves have wavelengths up to kilometers — the longest in the spectrum.'},
+  {q:'Which EM wave has the <strong>highest energy</strong>?', opts:['Visible Light','Microwaves','Radio Waves','Gamma Rays'], ans:3, explain:'Gamma rays have the highest frequency and shortest wavelength, so they carry the most energy (E = hf).'},
+  {q:'Which correctly orders EM waves from <strong>lowest to highest frequency</strong>?', opts:['Radio → Microwave → IR → Visible → UV → X-Ray → Gamma','Gamma → X-Ray → UV → Visible → IR → Microwave → Radio','UV → Visible → IR → X-Ray → Gamma → Radio → Microwave','Visible → UV → IR → Radio → Microwave → X-Ray → Gamma'], ans:0, explain:'From lowest to highest frequency: Radio → Microwave → IR → Visible → UV → X-Ray → Gamma.'},
+  {q:'Why are <strong>X-rays useful in medicine</strong>?', opts:['They produce visible light to see inside the body','They pass through soft tissue but are absorbed by dense bone, showing skeletal images','They heat up body tissue to detect tumors','They have the lowest energy of all EM waves'], ans:1, explain:'X-rays penetrate soft tissue but are absorbed by dense structures like bone, allowing doctors to see internal structures without surgery.'},
+];
+let qIdx = 0, qScore = 0, qTimerInterval;
+function initQuiz() {
+  qIdx = 0; qScore = 0;
+  document.getElementById('qScore').textContent = 0;
+  document.getElementById('qTotal').textContent = quizData.length;
+  renderQuestion();
+  document.getElementById('quizResult').style.display = 'none';
+}
+function renderQuestion() {
+  const container = document.getElementById('quizCards');
+  container.innerHTML = '';
+  if (qIdx >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[qIdx];
+  const div = document.createElement('div');
+  div.className = 'qcard active';
+  div.innerHTML = `<div class="q-text">Q${qIdx+1}. ${q.q}</div>
+    <div class="q-opts">${q.opts.map((o,i)=>`<div class="q-opt" data-i="${i}" onclick="selectOpt(this,${i},${q.ans})">${String.fromCharCode(65+i)}. ${o}</div>`).join('')}</div>
+    <div id="q-explain" style="display:none;margin-top:10px;padding:10px;background:rgba(0,245,255,.08);border-radius:8px;font-size:.8rem;color:var(--cyan);">${q.explain}</div>
+    <button id="q-next" onclick="nextQ()">Next ▶</button>`;
+  container.appendChild(div);
+  startQTimer();
+}
+function selectOpt(el, chosen, correct) {
+  const opts = document.querySelectorAll('.q-opt');
+  opts.forEach(o => o.classList.add('disabled'));
+  if (chosen === correct) { el.classList.add('correct'); qScore++; document.getElementById('qScore').textContent = qScore; }
+  else { el.classList.add('wrong'); opts[correct].classList.add('correct'); }
+  document.getElementById('q-explain').style.display = 'block';
+  document.getElementById('q-next').style.display = 'inline-block';
+  clearInterval(qTimerInterval);
+}
+function nextQ() { qIdx++; renderQuestion(); }
+function startQTimer() {
+  clearInterval(qTimerInterval);
+  let t = 15;
+  document.getElementById('qTimer').textContent = t;
+  qTimerInterval = setInterval(() => {
+    t--;
+    document.getElementById('qTimer').textContent = t;
+    if (t <= 0) { clearInterval(qTimerInterval); autoFail(); }
+  }, 1000);
+}
+function autoFail() {
+  const opts = document.querySelectorAll('.q-opt');
+  if (!opts.length) return;
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[quizData[qIdx].ans].classList.add('correct');
+  document.getElementById('q-explain').style.display = 'block';
+  document.getElementById('q-next').style.display = 'inline-block';
+}
+function showQuizResult() {
+  document.getElementById('quizCards').innerHTML = '';
+  const res = document.getElementById('quizResult');
+  res.style.display = 'block';
+  const pct = Math.round((qScore / quizData.length) * 100);
+  document.getElementById('quizResultTitle').innerHTML = pct >= 75 ? '🏆 Excellent Work!' : pct >= 50 ? '👍 Good Try!' : '📚 Keep Reviewing!';
+  document.getElementById('quizResultMsg').innerHTML = `You scored <strong class="glow-cyan">${qScore} / ${quizData.length}</strong> (${pct}%)<br>
+  ${pct>=75?'Outstanding! You\'ve mastered the EM spectrum! 🎉':'Review the slides and try again — you\'ve got this!'}`;
+  if (pct >= 75) launchConfetti();
+}
+function restartQuiz() { initQuiz(); }
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const colors = ['#00f5ff','#b700ff','#ff00cc','#ffe600','#00ff88','#ff4444'];
+  for (let i = 0; i < 80; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*1}s;`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, i * 30);
+  }
+}
+
+// ===== END SLIDE WAVE =====
+function drawEndWaves() {
+  const c = document.getElementById('waveCanvas');
+  if (c) return; // already running
+}
+
+// ===== INIT =====
+document.getElementById('prog-bar').style.width = `${(1/TOTAL)*100}%`;
+</script>
+</body>
+</html>
